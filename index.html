@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101214">
+<title>REVORA | Estética Automotiva</title>
+<style>
+:root{
+  --red:#e32636;
+  --dark:#101214;
+  --panel:#191d20;
+  --white:#f5f5f5;
+  --gray:#a2a7aa;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--dark);color:var(--white);font-family:Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+header{background:#171b1e;border-bottom:2px solid var(--red);padding:16px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.logo{font-size:29px;font-weight:1000;font-style:italic;letter-spacing:3px}
+.logo span{color:var(--red)}
+.logo-sub{font-size:9px;letter-spacing:3px;color:var(--gray)}
+#userLabel{font-size:12px;color:var(--gray);text-align:right}
+main{max-width:1100px;margin:auto;padding:20px 15px 100px}
+.hero{background:linear-gradient(120deg,#090a0b,#30373d);border:1px solid #353a3e;border-radius:17px;padding:30px 22px;margin-bottom:22px}
+.hero small{color:var(--red);font-weight:bold;letter-spacing:3px}
+.hero h1{font-size:clamp(28px,7vw,45px);margin:12px 0;font-style:italic}
+.hero p,.card p{color:var(--gray);line-height:1.5;font-size:13px}
+.section-title{font-size:19px;font-weight:bold;margin:25px 0 15px;border-left:4px solid var(--red);padding-left:11px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.section-title .btn.small{flex-shrink:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
+.card{background:var(--panel);border:1px solid #30363a;padding:17px;border-radius:13px;margin-bottom:13px}
+.card h3{margin-top:0}
+.price{color:var(--red);font-weight:900;font-size:21px;margin:12px 0}
+.btn{border:0;background:var(--red);color:white;border-radius:8px;padding:13px 16px;font-weight:bold;width:100%;margin-top:8px;transition:filter .2s}
+.btn:hover{filter:brightness(1.1)}
+.btn.secondary{background:#343a3e}
+.btn.danger{background:#8d202b}
+.btn.small{width:auto;padding:9px 12px;font-size:12px}
+.btn.ghost{background:transparent;border:1px solid #4a5258;color:var(--gray)}
+.btn.ghost:hover{border-color:var(--red);color:var(--white)}
+input,select,textarea{width:100%;background:#111518;border:1px solid #3c4449;color:white;padding:13px;border-radius:8px;margin:6px 0 13px;outline:none;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--red)}
+label{font-size:12px;color:#c9ccce;font-weight:bold}
+.form-box{max-width:520px;margin:25px auto}
+.service-option{display:flex;align-items:flex-start;gap:12px;background:#202529;border-radius:9px;padding:12px;margin-bottom:8px}
+.service-option input{width:20px;height:20px;margin:2px 0;accent-color:var(--red)}
+.service-option label{flex:1;cursor:pointer}
+.service-option strong{display:block;margin-bottom:4px}
+.total{background:#2a171a;border:1px solid var(--red);border-radius:10px;padding:17px;margin:15px 0;display:flex;justify-content:space-between;align-items:center}
+.total strong{font-size:24px;color:var(--red)}
+.status{display:inline-block;padding:6px 9px;border-radius:5px;font-size:11px;font-weight:bold;background:#444;margin:5px 0}
+.status.Pendente{background:#66501b}
+.status.Confirmado{background:#145c3d}
+.status.Recusado{background:#74242d}
+.status.Concluído{background:#244f75}
+.status.Cancelado{background:#444}
+.hidden{display:none!important}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#171b1e;border-top:1px solid #3b4145;display:flex;justify-content:space-around;padding:10px 3px calc(10px + env(safe-area-inset-bottom));z-index:20}
+.bottom-nav button{background:none;border:0;color:#aeb3b6;font-size:11px;min-width:55px}
+.bottom-nav button.active{color:var(--red)}
+.bottom-nav span{display:block;font-size:19px;margin-bottom:4px}
+.item-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+hr{border:0;border-top:1px solid #363c40;margin:15px 0}
+footer{text-align:center;color:#747b7f;padding:25px;font-size:11px}
+.back-bar{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.back-bar .btn{width:auto;margin-top:0}
+@media(min-width:700px){main{padding:28px 25px 50px}.bottom-nav{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+ <div>
+  <div class="logo">REVO<span>RA</span></div>
+  <div class="logo-sub">ESTÉTICA AUTOMOTIVA</div>
+ </div>
+ <div id="userLabel">Bem-vindo</div>
+</header>
+
+<main id="app"></main>
+
+<nav class="bottom-nav hidden" id="bottomNav">
+ <button onclick="go('home')"><span>⌂</span>Início</button>
+ <button onclick="go('services')"><span>✦</span>Serviços</button>
+ <button onclick="go('booking')"><span>▦</span>Agendar</button>
+ <button onclick="go('history')"><span>◷</span>Pedidos</button>
+ <button onclick="logout()"><span>⇥</span>Sair</button>
+</nav>
+
+<script>
+"use strict";
+
+const STORAGE = "revora_app_v2";
+
+const defaultData = {
+  users: [],
+  services: [
+    {id:1, name:"Lavagem externa", description:"Lavagem da carroceria, rodas e pneus.", price:50, category:"Lavagem", active:true},
+    {id:2, name:"Lavagem completa", description:"Limpeza externa e interna básica.", price:90, category:"Lavagem", active:true},
+    {id:3, name:"Lavagem detalhada (premium)", description:"Lavagem técnica com produtos premium e secagem especial.", price:150, category:"Lavagem", active:true},
+    {id:4, name:"Higienização interna", description:"Limpeza detalhada do interior com produtos específicos.", price:180, category:"Higienização", active:true},
+    {id:5, name:"Limpeza de bancos", description:"Limpeza profunda dos bancos (tecidos e couro).", price:120, category:"Higienização", active:true},
+    {id:6, name:"Higienização de ar-condicionado", description:"Limpeza do sistema de ventilação e eliminação de odores.", price:130, category:"Higienização", active:true},
+    {id:7, name:"Limpeza de motor", description:"Limpeza técnica do motor com segurança.", price:80, category:"Detalhamento", active:true},
+    {id:8, name:"Polimento comercial", description:"Revitalização do brilho da pintura.", price:250, category:"Polimento", active:true},
+    {id:9, name:"Polimento técnico", description:"Correção de pintura com máquina e produtos de alta performance.", price:420, category:"Polimento", active:true},
+    {id:10, name:"Vitrificação", description:"Proteção e acabamento da pintura com alta durabilidade.", price:450, category:"Proteção", active:true},
+    {id:11, name:"Cristalização de vidros", description:"Tratamento repelente de água nos vidros.", price:100, category:"Proteção", active:true},
+    {id:12, name:"Hidratação de couro", description:"Limpeza e hidratação de bancos e revestimentos de couro.", price:160, category:"Detalhamento", active:true},
+    {id:13, name:"Pintura de pinças de freio", description:"Pintura personalizada das pinças de freio.", price:200, category:"Estética", active:true},
+    {id:14, name:"Envelopamento de teto", description:"Aplicação de vinil preto brilhante ou fosco no teto.", price:350, category:"Estética", active:true},
+    {id:15, name:"Restauração de faróis", description:"Polimento e proteção de faróis opacos.", price:120, category:"Detalhamento", active:true}
+  ],
+  bookings: [],
+  capacity: 2,
+  blockedDates: []
+};
+
+function clone(obj){ return JSON.parse(JSON.stringify(obj)); }
+
+/* ================= PERSISTÊNCIA ================= */
+
+function loadData(){
+  try{
+    const raw = localStorage.getItem(STORAGE);
+    if(!raw) return clone(defaultData);
+
+    const saved = JSON.parse(raw);
+    if(!saved || typeof saved !== "object") return clone(defaultData);
+
+    // Mescla: base = default, sobrescreve com o que existe no save
+    const merged = Object.assign(clone(defaultData), saved);
+
+    // Garante arrays válidos (evita crash se save antigo vier corrompido)
+    if(!Array.isArray(merged.users)) merged.users = [];
+    if(!Array.isArray(merged.services)) merged.services = clone(defaultData.services);
+    if(!Array.isArray(merged.bookings)) merged.bookings = [];
+    if(!Array.isArray(merged.blockedDates)) merged.blockedDates = [];
+
+    // Preserva serviços NOVOS do defaultData que ainda não existem no save
+    // (útil quando uma versão futura adicionar serviços ao catálogo padrão)
+    const savedServices = Array.isArray(saved.services) ? saved.services : [];
+    const savedIds = new Set(savedServices.map(function(s){ return s.id; }));
+    const novos = defaultData.services.filter(function(s){ return !savedIds.has(s.id); });
+    merged.services = savedServices.concat(novos);
+
+    // Garante capacity numérica válida
+    merged.capacity = Number(merged.capacity) > 0 ? Number(merged.capacity) : defaultData.capacity;
+
+    return merged;
+  }catch(e){
+    console.error("Falha ao carregar dados, usando padrão:", e);
+    return clone(defaultData);
+  }
+}
+
+let db = loadData();
+let currentUser = null;
+let selectedServices = [];
+
+function save(){
+  try{
+    localStorage.setItem(STORAGE, JSON.stringify(db));
+  }catch(e){
+    console.error("Falha ao salvar dados:", e);
+    alert("Não foi possível salvar os dados. Verifique o espaço do navegador.");
+  }
+}
+function money(v){ return Number(v).toLocaleString("pt-BR", {style:"currency", currency:"BRL"}); }
+
+// Sanitização robusta — evita conflito com o HTML
+function safe(v){
+  return String(v == null ? "" : v)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function today(){
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+}
+function makeId(){ return Date.now() + Math.floor(Math.random()*1000); }
+function dateBR(d){ return d ? new Date(d + "T12:00:00").toLocaleDateString("pt-BR") : "-"; }
+function render(html){ document.getElementById("app").innerHTML = html; }
+
+function updateHeader(){
+  document.getElementById("userLabel").textContent = currentUser ? currentUser.name : "Bem-vindo";
+  document.getElementById("bottomNav").classList.toggle("hidden", !currentUser || currentUser.role === "admin");
+}
+
+// BOTÃO VOLTAR
+function backButton(target){
+  return '<div class="back-bar"><button class="btn ghost small" onclick="go(\'' + target + '\')">← Voltar</button></div>';
+}
+
+/* ================= LOGIN ================= */
+
+function loginScreen(){
+  currentUser = null;
+  selectedServices = [];
+  updateHeader();
+  render(
+   '<section class="hero">' +
+   '<small>SEU CARRO MERECE MAIS</small>' +
+   '<h1>REVORA.</h1>' +
+   '<p>Excelência nos detalhes. Cuidado em cada quilômetro.</p>' +
+   '</section>' +
+   '<div class="form-box card">' +
+   '<h2>Acesse sua conta</h2>' +
+   '<form onsubmit="login(event)">' +
+   '<label>E-mail</label><input type="email" id="loginEmail" required>' +
+   '<label>Senha</label><input type="password" id="loginPassword" required>' +
+   '<button class="btn">ENTRAR</button>' +
+   '</form>' +
+   '<button class="btn secondary" onclick="registerScreen()">CRIAR CONTA</button>' +
+   '<hr>' +
+   '<button class="btn secondary" onclick="adminLoginScreen()">ACESSO ADMINISTRATIVO</button>' +
+   '</div>' +
+   '<footer>REVORA © 2026</footer>'
+  );
+}
+
+function registerScreen(){
+  render(
+   '<div class="form-box card">' +
+   backButton("loginScreen") +
+   '<h2>Criar minha conta</h2>' +
+   '<form onsubmit="register(event)">' +
+   '<label>Nome completo</label><input id="regName" required>' +
+   '<label>Telefone</label><input id="regPhone" type="tel" required>' +
+   '<label>E-mail</label><input id="regEmail" type="email" required>' +
+   '<label>Senha</label><input id="regPassword" type="password" minlength="6" required>' +
+   '<label>Endereço</label><input id="regAddress">' +
+   '<button class="btn">CRIAR CONTA</button>' +
+   '</form>' +
+   '<button class="btn secondary" onclick="loginScreen()">VOLTAR AO LOGIN</button>' +
+   '</div>'
+  );
+}
+
+function register(e){
+  e.preventDefault();
+  const email = document.getElementById("regEmail").value.trim().toLowerCase();
+  if(db.users.some(function(u){ return u.email === email; })){
+    alert("E-mail já cadastrado.");
+    return;
+  }
+  // ATENÇÃO: senha em texto puro — apenas para demonstração local.
+  // Em produção, autenticação deve ser feita em back-end com hash (bcrypt/argon2).
+  currentUser = {
+    id: makeId(),
+    name: document.getElementById("regName").value.trim(),
+    phone: document.getElementById("regPhone").value.trim(),
+    email: email,
+    password: document.getElementById("regPassword").value,
+    address: document.getElementById("regAddress").value.trim(),
+    vehicles: []
+  };
+  db.users.push(currentUser);
+  save();
+  go("home");
+}
+
+function login(e){
+  e.preventDefault();
+  const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+  const password = document.getElementById("loginPassword").value;
+  const user = db.users.find(function(u){ return u.email === email && u.password === password; });
+  if(!user){ alert("E-mail ou senha incorretos."); return; }
+  currentUser = user;
+  go("home");
+}
+
+function adminLoginScreen(){
+  render(
+   '<div class="form-box card">' +
+   backButton("loginScreen") +
+   '<h2>Área administrativa</h2>' +
+   '<form onsubmit="adminLogin(event)">' +
+   '<label>E-mail administrativo</label>' +
+   '<input id="adminEmail" type="email" required>' +
+   '<label>Senha administrativa</label>' +
+   '<input id="adminPassword" type="password" required>' +
+   '<button class="btn">ENTRAR NO PAINEL</button>' +
+   '</form>' +
+   '<button class="btn secondary" onclick="loginScreen()">VOLTAR AO LOGIN</button>' +
+   '</div>'
+  );
+}
+
+function adminLogin(e){
+  e.preventDefault();
+  const email = document.getElementById("adminEmail").value;
+  const pass = document.getElementById("adminPassword").value;
+  // ATENÇÃO: credenciais hardcoded — apenas para demonstração local.
+  // Em produção, mover autenticação para back-end.
+  if(email === "admin@revora.com" && pass === "Revora@123"){
+    currentUser = { id:"admin", name:"Administrador REVORA", role:"admin" };
+    go("admin");
+  }else{
+    alert("Dados administrativos incorretos.");
+  }
+}
+
+function logout(){ currentUser = null; selectedServices = []; loginScreen(); }
+
+/* ================= NAVEGAÇÃO ================= */
+
+function go(page){
+  if(!currentUser){ loginScreen(); return; }
+  if(currentUser.role === "admin"){
+    if(page === "admin" || page === "home") adminDashboard();
+    else if(page === "adminServices") adminServices();
+    else if(page === "adminBookings") adminBookings();
+    else if(page === "adminSettings") adminSettings();
+    else if(page === "adminClients") adminClients();
+    return;
+  }
+  clientPage(page);
+}
+
+function clientPage(page){
+  if(page === "home"){
+    render(
+     '<section class="hero">' +
+     '<small>PERFORMANCE EM CADA DETALHE</small>' +
+     '<h1>SEU CARRO.<br>NOSSO PADRÃO.</h1>' +
+     '<p>Descubra uma nova experiência em estética automotiva.</p>' +
+     '<button class="btn small" onclick="go(\'booking\')">AGENDAR SERVIÇO</button>' +
+     '</section>' +
+     '<div class="section-title">Olá, ' + safe(currentUser.name.split(" ")[0]) + '!</div>' +
+     '<div class="grid">' +
+     '<div class="card"><h3>✦ Serviços</h3><p>Conheça nossos serviços.</p><button class="btn" onclick="go(\'services\')">VER SERVIÇOS</button></div>' +
+     '<div class="card"><h3>▦ Agendamento</h3><p>Consulte horários disponíveis.</p><button class="btn" onclick="go(\'booking\')">AGENDAR</button></div>' +
+     '<div class="card"><h3>◷ Meus pedidos</h3><p>Acompanhe seus pedidos.</p><button class="btn secondary" onclick="go(\'history\')">CONSULTAR</button></div>' +
+     '<div class="card"><h3>🚘 Meus veículos</h3><p>Cadastre seus veículos.</p><button class="btn secondary" onclick="go(\'vehicles\')">VEÍCULOS</button></div>' +
+     '<div class="card"><h3>♙ Meu perfil</h3><p>Consulte seus dados.</p><button class="btn secondary" onclick="go(\'profile\')">MEU PERFIL</button></div>' +
+     '</div>'
+    );
+  }
+
+  if(page === "services"){
+    render(
+     backButton("home") +
+     '<div class="section-title">Nossos serviços</div>' +
+     '<div class="grid">' +
+     db.services.filter(function(s){ return s.active; }).map(function(s){
+       return '<div class="card">' +
+         '<small style="color:var(--red)">' + safe(s.category) + '</small>' +
+         '<h3>' + safe(s.name) + '</h3>' +
+         '<p>' + safe(s.description) + '</p>' +
+         '<div class="price">' + money(s.price) + '</div>' +
+         '<button class="btn" onclick="startService(' + s.id + ')">SELECIONAR</button>' +
+         '</div>';
+     }).join("") +
+     '</div>'
+    );
+  }
+
+  if(page === "vehicles") vehiclesScreen();
+  if(page === "booking") bookingScreen();
+  if(page === "history") historyScreen();
+  if(page === "profile") profileScreen();
+}
+
+/* ================= VEÍCULOS ================= */
+
+function vehiclesScreen(){
+  const vehicles = currentUser.vehicles || [];
+  render(
+   backButton("home") +
+   '<div class="section-title">Meus veículos</div>' +
+   vehicles.map(function(v){
+     return '<div class="card"><h3>' + safe(v.brand) + ' ' + safe(v.model) + '</h3>' +
+       '<p>Placa: ' + safe(v.plate) + ' · Ano: ' + safe(v.year) + '</p>' +
+       '<p>Cor: ' + safe(v.color) + '</p>' +
+       '<button class="btn danger small" onclick="removeVehicle(' + v.id + ')">EXCLUIR VEÍCULO</button></div>';
+   }).join("") +
+   '<div class="card"><h3>Adicionar veículo</h3>' +
+   '<form onsubmit="addVehicle(event)">' +
+   '<label>Marca</label><input id="vBrand" required>' +
+   '<label>Modelo</label><input id="vModel" required>' +
+   '<label>Ano</label><input id="vYear" type="number" min="1900" max="2100" required>' +
+   '<label>Cor</label><input id="vColor" required>' +
+   '<label>Placa</label><input id="vPlate" required maxlength="8">' +
+   '<button class="btn">SALVAR VEÍCULO</button>' +
+   '</form></div>'
+  );
+}
+
+function addVehicle(e){
+  e.preventDefault();
+  const plate = document.getElementById("vPlate").value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if(plate.length !== 7){ alert("Informe uma placa válida com 7 caracteres."); return; }
+  if(!currentUser.vehicles) currentUser.vehicles = [];
+  if(currentUser.vehicles.some(function(v){ return v.plate === plate; })){
+    alert("Veículo já cadastrado.");
+    return;
+  }
+  currentUser.vehicles.push({
+    id: makeId(),
+    brand: document.getElementById("vBrand").value,
+    model: document.getElementById("vModel").value,
+    year: document.getElementById("vYear").value,
+    color: document.getElementById("vColor").value,
+    plate: plate
+  });
+  save();
+  go("vehicles");
+}
+
+function removeVehicle(id){
+  if(!confirm("Excluir veículo?")) return;
+  currentUser.vehicles = currentUser.vehicles.filter(function(v){ return v.id !== id; });
+  save();
+  go("vehicles");
+}
+
+function startService(id){ selectedServices = [id]; go("booking"); }
+
+/* ================= AGENDAMENTOS ================= */
+
+function availableSlots(date){
+  if(!date || date < today() || db.blockedDates.indexOf(date) !== -1) return [];
+  const slots = ["08:00","09:00","10:00","11:00","13:00","14:00","15:00","16:00"];
+  return slots.filter(function(slot){
+    const count = db.bookings.filter(function(b){
+      return b.date === date && b.time === slot && ["Pendente","Confirmado"].indexOf(b.status) !== -1;
+    }).length;
+    return count < db.capacity;
+  });
+}
+
+function bookingScreen(){
+  const vehicles = currentUser.vehicles || [];
+  const services = db.services.filter(function(s){ return s.active; });
+  render(
+   backButton("home") +
+   '<div class="section-title">Agendar atendimento</div>' +
+   '<div class="card"><form onsubmit="createBooking(event)">' +
+   '<label>Selecione seu veículo</label>' +
+   '<select id="bookingVehicle" required>' +
+   '<option value="">Escolha um veículo</option>' +
+   vehicles.map(function(v){
+     return '<option value="' + v.id + '">' + safe(v.brand) + ' ' + safe(v.model) + ' - ' + safe(v.plate) + '</option>';
+   }).join("") +
+   '</select>' +
+   (vehicles.length === 0
+     ? '<p>Cadastre um veículo antes de agendar.</p><button type="button" class="btn secondary" onclick="go(\'vehicles\')">CADASTRAR VEÍCULO</button>'
+     : '') +
+   '<hr><label>Serviços desejados</label>' +
+   services.map(function(s){
+     return '<div class="service-option">' +
+       '<input type="checkbox" id="service-' + s.id + '" value="' + s.id + '" onchange="calculateTotal()" ' +
+       (selectedServices.indexOf(s.id) !== -1 ? 'checked' : '') + '>' +
+       '<label for="service-' + s.id + '"><strong>' + safe(s.name) + '</strong>' +
+       safe(s.description) + '<br><span style="color:var(--red)">' + money(s.price) + '</span></label>' +
+       '</div>';
+   }).join("") +
+   '<div class="total"><span>Valor estimado</span><strong id="bookingTotal">R$ 0,00</strong></div>' +
+   '<hr><label>Data desejada</label>' +
+   '<input type="date" id="bookingDate" min="' + today() + '" required onchange="updateSlots()">' +
+   '<label>Horário disponível</label>' +
+   '<select id="bookingTime" required><option value="">Escolha primeiro uma data</option></select>' +
+   '<hr><label>Deseja que a REVORA busque o veículo?</label>' +
+   '<select id="pickup" onchange="toggleAddress()">' +
+   '<option value="Não">Não, vou levar até a REVORA</option>' +
+   '<option value="Sim">Sim, quero solicitar a busca</option></select>' +
+   '<div id="addressFields" class="hidden">' +
+   '<label>Endereço para buscar</label><input id="pickupAddress">' +
+   '<label>Deseja receber o veículo no seu endereço?</label>' +
+   '<select id="delivery"><option value="Sim">Sim</option><option value="Não">Não</option></select>' +
+   '<label>Endereço para devolução</label><input id="deliveryAddress">' +
+   '</div>' +
+   '<label>Observações adicionais</label><textarea id="bookingNotes" rows="3"></textarea>' +
+   '<button class="btn">SOLICITAR AGENDAMENTO</button>' +
+   '</form></div>'
+  );
+  calculateTotal();
+}
+
+function calculateTotal(){
+  const selected = db.services.filter(function(s){
+    const el = document.getElementById("service-" + s.id);
+    return el && el.checked;
+  });
+  const total = selected.reduce(function(sum, s){ return sum + Number(s.price); }, 0);
+  const el = document.getElementById("bookingTotal");
+  if(el) el.textContent = money(total);
+}
+
+function updateSlots(){
+  const date = document.getElementById("bookingDate").value;
+  const slots = availableSlots(date);
+  document.getElementById("bookingTime").innerHTML = slots.length
+    ? '<option value="">Escolha um horário</option>' + slots.map(function(s){ return '<option value="' + s + '">' + s + '</option>'; }).join("")
+    : '<option value="">Nenhum horário disponível</option>';
+}
+
+function toggleAddress(){
+  document.getElementById("addressFields").classList.toggle("hidden", document.getElementById("pickup").value !== "Sim");
+}
+
+function createBooking(e){
+  e.preventDefault();
+  const vehicle = currentUser.vehicles.find(function(v){
+    return v.id === Number(document.getElementById("bookingVehicle").value);
+  });
+  if(!vehicle){ alert("Selecione um veículo."); return; }
+
+  const services = db.services.filter(function(s){
+    const el = document.getElementById("service-" + s.id);
+    return el && el.checked && s.active;
+  });
+  if(!services.length){ alert("Selecione pelo menos um serviço."); return; }
+
+  const date = document.getElementById("bookingDate").value;
+  const time = document.getElementById("bookingTime").value;
+  if(availableSlots(date).indexOf(time) === -1){
+    alert("Horário indisponível.");
+    updateSlots();
+    return;
+  }
+
+  const pickup = document.getElementById("pickup").value;
+  const pickupAddress = pickup === "Sim" ? document.getElementById("pickupAddress").value.trim() : "";
+  const delivery = pickup === "Sim" ? document.getElementById("delivery").value : "Não";
+  const deliveryAddress = pickup === "Sim" ? document.getElementById("deliveryAddress").value.trim() : "";
+
+  if(pickup === "Sim" && !pickupAddress){ alert("Informe o endereço de busca."); return; }
+  if(delivery === "Sim" && !deliveryAddress){ alert("Informe o endereço de entrega."); return; }
+
+  db.bookings.push({
+    id: makeId(),
+    userId: currentUser.id,
+    customer: currentUser.name,
+    phone: currentUser.phone,
+    vehicle: Object.assign({}, vehicle),
+    services: services.map(function(s){ return { id:s.id, name:s.name, price:Number(s.price) }; }),
+    total: services.reduce(function(sum, s){ return sum + Number(s.price); }, 0),
+    date: date,
+    time: time,
+    pickup: pickup,
+    pickupAddress: pickupAddress,
+    delivery: delivery,
+    deliveryAddress: deliveryAddress,
+    notes: document.getElementById("bookingNotes").value,
+    status: "Pendente",
+    createdAt: new Date().toISOString()
+  });
+
+  save();
+  selectedServices = [];
+  alert("Solicitação enviada! Aguarde a confirmação da REVORA.");
+  go("history");
+}
+
+/* ================= HISTÓRICO ================= */
+
+function historyScreen(){
+  const bookings = db.bookings
+    .filter(function(b){ return b.userId === currentUser.id; })
+    .sort(function(a,b){ return b.createdAt.localeCompare(a.createdAt); });
+
+  render(
+   backButton("home") +
+   '<div class="section-title">Meus agendamentos</div>' +
+   (bookings.length
+     ? bookings.map(function(b){
+         return '<div class="card">' +
+           '<div class="item-row"><h3>Pedido #' + b.id + '</h3><span class="status ' + safe(b.status) + '">' + safe(b.status) + '</span></div>' +
+           '<p><strong>Veículo:</strong> ' + safe(b.vehicle.brand) + ' ' + safe(b.vehicle.model) + '</p>' +
+           '<p><strong>Placa:</strong> ' + safe(b.vehicle.plate) + '</p>' +
+           '<p><strong>Data:</strong> ' + dateBR(b.date) + ' às ' + safe(b.time) + '</p>' +
+           '<p><strong>Serviços:</strong> ' + b.services.map(function(s){ return safe(s.name); }).join(", ") + '</p>' +
+           '<p><strong>Busca:</strong> ' + safe(b.pickup) + '</p>' +
+           '<div class="price">' + money(b.total) + '</div>' +
+           (["Pendente","Confirmado"].indexOf(b.status) !== -1
+             ? '<button class="btn danger small" onclick="cancelBooking(' + b.id + ')">CANCELAR AGENDAMENTO</button>'
+             : '') +
+           '</div>';
+       }).join("")
+     : '<div class="card"><p>Você ainda não possui agendamentos.</p><button class="btn" onclick="go(\'booking\')">AGENDAR AGORA</button></div>')
+  );
+}
+
+function cancelBooking(id){
+  if(!confirm("Cancelar agendamento?")) return;
+  const b = db.bookings.find(function(b){ return b.id === id; });
+  if(b) b.status = "Cancelado";
+  save();
+  go("history");
+}
+
+/* ================= PERFIL ================= */
+
+function profileScreen(){
+  render(
+   backButton("home") +
+   '<div class="section-title">Meu perfil</div>' +
+   '<div class="card"><form onsubmit="saveProfile(event)">' +
+   '<label>Nome</label><input id="profileName" value="' + safe(currentUser.name) + '" required>' +
+   '<label>Telefone</label><input id="profilePhone" value="' + safe(currentUser.phone) + '" required>' +
+   '<label>E-mail</label><input value="' + safe(currentUser.email) + '" disabled>' +
+   '<label>Endereço</label><input id="profileAddress" value="' + safe(currentUser.address) + '">' +
+   '<button class="btn">SALVAR ALTERAÇÕES</button>' +
+   '</form></div>'
+  );
+}
+
+function saveProfile(e){
+  e.preventDefault();
+  currentUser.name = document.getElementById("profileName").value;
+  currentUser.phone = document.getElementById("profilePhone").value;
+  currentUser.address = document.getElementById("profileAddress").value;
+  save();
+  updateHeader();
+  alert("Perfil atualizado!");
+  go("profile");
+}
+
+/* ================= ADMIN ================= */
+
+function adminDashboard(){
+  const pending = db.bookings.filter(function(b){ return b.status === "Pendente"; }).length;
+  const confirmed = db.bookings.filter(function(b){ return b.status === "Confirmado"; }).length;
+  const revenue = db.bookings
+    .filter(function(b){ return b.status === "Concluído"; })
+    .reduce(function(sum, b){ return sum + b.total; }, 0);
+
+  render(
+   '<section class="hero"><small>PAINEL DE CONTROLE</small><h1>REVORA ADMIN.</h1><p>Gerencie os serviços, clientes e agendamentos.</p></section>' +
+   '<div class="grid">' +
+   '<div class="card"><p>Solicitações pendentes</p><h2>' + pending + '</h2></div>' +
+   '<div class="card"><p>Agendamentos confirmados</p><h2>' + confirmed + '</h2></div>' +
+   '<div class="card"><p>Clientes cadastrados</p><h2>' + db.users.length + '</h2></div>' +
+   '<div class="card"><p>Faturamento concluído</p><h2 style="color:var(--red)">' + money(revenue) + '</h2></div>' +
+   '</div>' +
+   '<div class="section-title">Administração</div>' +
+   '<div class="grid">' +
+   '<div class="card"><h3>✦ Serviços e preços</h3><p>Cadastre, edite e exclua serviços.</p><button class="btn" onclick="go(\'adminServices\')">GERENCIAR</button></div>' +
+   '<div class="card"><h3>▦ Agendamentos</h3><p>Controle as solicitações.</p><button class="btn" onclick="go(\'adminBookings\')">GERENCIAR</button></div>' +
+   '<div class="card"><h3>♙ Clientes</h3><p>Consulte os clientes cadastrados.</p><button class="btn" onclick="go(\'adminClients\')">VISUALIZAR</button></div>' +
+   '<div class="card"><h3>⚙ Configurações</h3><p>Controle capacidade e datas bloqueadas.</p><button class="btn" onclick="go(\'adminSettings\')">CONFIGURAR</button></div>' +
+   '</div>' +
+   '<div style="margin-top:30px"><button class="btn ghost" onclick="logout()">SAIR DO PAINEL</button></div>'
+  );
+}
+
+function adminServices(){
+  render(
+   backButton("admin") +
+   '<div class="section-title">Gerenciar serviços</div>' +
+   '<div class="card"><h3>Cadastrar novo serviço</h3>' +
+   '<form onsubmit="addService(event)">' +
+   '<label>Nome</label><input id="newServiceName" required>' +
+   '<label>Descrição</label><textarea id="newServiceDescription" required></textarea>' +
+   '<label>Categoria</label><input id="newServiceCategory" required>' +
+   '<label>Preço em reais</label><input id="newServicePrice" type="number" min="0" step="0.01" required>' +
+   '<button class="btn">CADASTRAR SERVIÇO</button>' +
+   '</form></div>' +
+   db.services.map(function(s){
+     return '<div class="card"><div class="item-row"><h3>' + safe(s.name) + '</h3>' +
+       '<span class="status ' + (s.active ? "Confirmado" : "Cancelado") + '">' + (s.active ? "Ativo" : "Inativo") + '</span></div>' +
+       '<p>' + safe(s.description) + '</p>' +
+       '<p>Categoria: ' + safe(s.category) + '</p>' +
+       '<div class="price">' + money(s.price) + '</div>' +
+       '<button class="btn small" onclick="editService(' + s.id + ')">EDITAR</button> ' +
+       '<button class="btn secondary small" onclick="toggleService(' + s.id + ')">' + (s.active ? "DESATIVAR" : "ATIVAR") + '</button> ' +
+       '<button class="btn danger small" onclick="deleteService(' + s.id + ')">EXCLUIR</button></div>';
+   }).join("")
+  );
+}
+
+function addService(e){
+  e.preventDefault();
+  db.services.push({
+    id: makeId(),
+    name: document.getElementById("newServiceName").value,
+    description: document.getElementById("newServiceDescription").value,
+    category: document.getElementById("newServiceCategory").value,
+    price: Number(document.getElementById("newServicePrice").value),
+    active: true
+  });
+  save();
+  adminServices();
+}
+
+function editService(id){
+  const s = db.services.find(function(s){ return s.id === id; });
+  if(!s) return;
+
+  const name = prompt("Nome:", s.name); if(name === null) return;
+  const description = prompt("Descrição:", s.description); if(description === null) return;
+  const category = prompt("Categoria:", s.category); if(category === null) return;
+  const price = prompt("Preço:", s.price); if(price === null) return;
+
+  const priceNum = Number(price);
+  if(!name.trim() || !description.trim() || !category.trim()
+     || !Number.isFinite(priceNum) || priceNum < 0){
+    alert("Dados inválidos. Nome, descrição e categoria são obrigatórios, e o preço deve ser um número não negativo.");
+    return;
+  }
+
+  s.name = name.trim();
+  s.description = description.trim();
+  s.category = category.trim();
+  s.price = priceNum;
+  save();
+  adminServices();
+}
+
+function toggleService(id){
+  const s = db.services.find(function(s){ return s.id === id; });
+  if(!s) return;
+  s.active = !s.active;
+  save();
+  adminServices();
+}
+
+function deleteService(id){
+  if(!confirm("Excluir serviço?")) return;
+  db.services = db.services.filter(function(s){ return s.id !== id; });
+  save();
+  adminServices();
+}
+
+/* ================= ADMIN — AGENDAMENTOS ================= */
+
+function bookingAdminCard(b){
+  let html = '<div class="card booking-card" data-status="' + safe(b.status) + '">' +
+    '<div class="item-row"><h3>Pedido #' + b.id + '</h3><span class="status ' + safe(b.status) + '">' + safe(b.status) + '</span></div>' +
+    '<p><strong>Cliente:</strong> ' + safe(b.customer) + '</p>' +
+    '<p><strong>Telefone:</strong> ' + safe(b.phone) + '</p>' +
+    '<p><strong>Veículo:</strong> ' + safe(b.vehicle.brand) + ' ' + safe(b.vehicle.model) + '</p>' +
+    '<p><strong>Placa:</strong> ' + safe(b.vehicle.plate) + '</p>' +
+    '<p><strong>Data:</strong> ' + dateBR(b.date) + ' às ' + safe(b.time) + '</p>' +
+    '<p><strong>Serviços:</strong> ' + b.services.map(function(s){ return safe(s.name); }).join(", ") + '</p>' +
+    '<p><strong>Retirada:</strong> ' + safe(b.pickup) + '</p>';
+
+  if(b.pickup === "Sim"){
+    html += '<p><strong>Busca:</strong> ' + safe(b.pickupAddress) + '</p>' +
+      '<p><strong>Entrega:</strong> ' + safe(b.delivery) + '</p>' +
+      '<p><strong>Endereço de entrega:</strong> ' + safe(b.deliveryAddress) + '</p>';
+  }
+
+  html += '<p><strong>Observações:</strong> ' + safe(b.notes || "Nenhuma") + '</p>' +
+    '<div class="price">' + money(b.total) + '</div>' +
+    '<label>Alterar situação</label>' +
+    '<select onchange="changeBookingStatus(' + b.id + ',this.value)">' +
+    ["Pendente","Confirmado","Concluído","Recusado","Cancelado"].map(function(st){
+      return '<option value="' + st + '" ' + (b.status === st ? "selected" : "") + '>' + st + '</option>';
+    }).join("") +
+    '</select>' +
+    '<button class="btn danger small" onclick="deleteBooking(' + b.id + ')">EXCLUIR PEDIDO</button>' +
+    '</div>';
+
+  return html;
+}
+
+function adminBookings(){
+  const bookings = db.bookings.slice().sort(function(a,b){
+    return (a.date + a.time).localeCompare(b.date + b.time);
+  });
+
+  render(
+   backButton("admin") +
+   '<div class="section-title">Agendamentos recebidos</div>' +
+   '<div class="card"><label>Filtrar por situação</label>' +
+   '<select id="bookingFilter" onchange="filterBookings()">' +
+   ["Todos","Pendente","Confirmado","Concluído","Recusado","Cancelado"].map(function(s){
+     return '<option>' + s + '</option>';
+   }).join("") +
+   '</select></div>' +
+   '<div id="adminBookingList">' +
+   (bookings.length ? bookings.map(bookingAdminCard).join("") : '<div class="card">Nenhum agendamento recebido.</div>') +
+   '</div>'
+  );
+}
+
+function filterBookings(){
+  const filter = document.getElementById("bookingFilter").value;
+  const cards = document.querySelectorAll(".booking-card");
+  for(let i = 0; i < cards.length; i++){
+    cards[i].classList.toggle("hidden", filter !== "Todos" && cards[i].getAttribute("data-status") !== filter);
+  }
+}
+
+/**
+ * Verifica se o agendamento `b` pode ocupar o slot (date+time) respeitando a capacidade.
+ * Conta os OUTROS agendamentos ativos no mesmo slot e soma +1 (o próprio `b`),
+ * pois ao confirmar, `b` passará a contar na capacidade.
+ */
+function canOccupySlot(b){
+  if(db.blockedDates.indexOf(b.date) !== -1) return false;
+  const outrosAtivos = db.bookings.filter(function(x){
+    return x.id !== b.id
+      && x.date === b.date
+      && x.time === b.time
+      && ["Pendente","Confirmado"].indexOf(x.status) !== -1;
+  }).length;
+  return (outrosAtivos + 1) <= db.capacity;
+}
+
+function changeBookingStatus(id, status){
+  const b = db.bookings.find(function(b){ return b.id === id; });
+  if(!b) return;
+
+  // Se está confirmando, verifica se o slot suporta mais um ativo
+  if(status === "Confirmado" && !canOccupySlot(b)){
+    alert("Horário sem capacidade disponível para confirmação.");
+    adminBookings();
+    return;
+  }
+
+  b.status = status;
+  save();
+  adminBookings();
+}
+
+function deleteBooking(id){
+  if(!confirm("Excluir pedido definitivamente?")) return;
+  db.bookings = db.bookings.filter(function(b){ return b.id !== id; });
+  save();
+  adminBookings();
+}
+
+/* ================= ADMIN — CLIENTES ================= */
+
+function adminClients(){
+  render(
+   backButton("admin") +
+   '<div class="section-title">Clientes cadastrados</div>' +
+   (db.users.length
+     ? db.users.map(function(u){
+         const total = db.bookings.filter(function(b){ return b.userId === u.id; }).length;
+         return '<div class="card"><h3>' + safe(u.name) + '</h3>' +
+           '<p>E-mail: ' + safe(u.email) + '</p>' +
+           '<p>Telefone: ' + safe(u.phone) + '</p>' +
+           '<p>Veículos: ' + (u.vehicles || []).length + '</p>' +
+           '<p>Pedidos: ' + total + '</p></div>';
+       }).join("")
+     : '<div class="card">Nenhum cliente cadastrado.</div>')
+  );
+}
+
+/* ================= ADMIN — CONFIGURAÇÕES ================= */
+
+function adminSettings(){
+  render(
+   backButton("admin") +
+   '<div class="section-title">Configurações de agenda</div>' +
+   '<div class="card"><h3>Capacidade por horário</h3>' +
+   '<p>Quantidade máxima de veículos por horário.</p>' +
+   '<form onsubmit="saveCapacity(event)">' +
+   '<label>Veículos por horário</label>' +
+   '<input id="capacity" type="number" min="1" max="30" value="' + db.capacity + '" required>' +
+   '<button class="btn">SALVAR CAPACIDADE</button>' +
+   '</form></div>' +
+   '<div class="card"><h3>Bloquear uma data</h3>' +
+   '<form onsubmit="blockDate(event)">' +
+   '<label>Data sem atendimento</label><input type="date" id="blockDate" min="' + today() + '" required>' +
+   '<button class="btn">BLOQUEAR DATA</button></form><hr>' +
+   '<h3>Datas bloqueadas</h3>' +
+   (db.blockedDates.length
+     ? db.blockedDates.map(function(d){
+         return '<div class="item-row"><span>' + dateBR(d) + '</span>' +
+           '<button class="btn danger small" onclick="unblockDate(\'' + d + '\')">LIBERAR</button></div>';
+       }).join("")
+     : '<p>Nenhuma data bloqueada.</p>') +
+   '</div>'
+  );
+}
+
+function saveCapacity(e){
+  e.preventDefault();
+  const value = Number(document.getElementById("capacity").value);
+  if(!Number.isFinite(value) || value < 1 || value > 30){
+    alert("Capacidade deve ser um número entre 1 e 30.");
+    return;
+  }
+  db.capacity = value;
+  save();
+  alert("Capacidade atualizada!");
+  adminSettings();
+}
+
+function blockDate(e){
+  e.preventDefault();
+  const date = document.getElementById("blockDate").value;
+  if(db.blockedDates.indexOf(date) !== -1){ alert("Data já bloqueada."); return; }
+  db.blockedDates.push(date);
+  save();
+  adminSettings();
+}
+
+function unblockDate(date){
+  db.blockedDates = db.blockedDates.filter(function(d){ return d !== date; });
+  save();
+  adminSettings();
+}
+
+/* ================= INICIALIZAÇÃO ================= */
+loginScreen();
+</script>
+</body>
+</html>
